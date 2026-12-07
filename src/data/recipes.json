@@ -1,0 +1,249 @@
+
+[
+  {
+    "id": "creamy-chicken-and-rice",
+    "name": "Creamy Chicken & Rice",
+    "description": "A comforting one-pan chicken dinner with creamy rice and vegetables.",
+    "prepTime": 20,
+    "cookTime": 45,
+    "servings": 4,
+    "category": "chicken",
+    "ingredients": [
+      {
+        "id": "chicken-breast",
+        "name": "Chicken breast",
+        "quantity": 2,
+        "unit": "pieces",
+        "category": "meat"
+      },
+      {
+        "id": "brown-rice",
+        "name": "Brown rice",
+        "quantity": 1,
+        "unit": "cup",
+        "category": "pantry"
+      },
+      {
+        "id": "chicken-broth",
+        "name": "Chicken broth",
+        "quantity": 2,
+        "unit": "cups",
+        "category": "pantry"
+      },
+      {
+        "id": "broccoli",
+        "name": "Broccoli",
+        "quantity": 1,
+        "unit": "head",
+        "category": "produce"
+      },
+      {
+        "id": "yellow-onion",
+        "name": "Yellow onion",
+        "quantity": 1,
+        "unit": "whole",
+        "category": "produce"
+      },
+      {
+        "id": "shredded-cheddar",
+        "name": "Shredded cheddar",
+        "quantity": 0.5,
+        "unit": "cup",
+        "category": "dairy"
+      }
+    ],
+    "instructions": [
+      "Preheat the oven to 375°F.",
+      "Add the brown rice and chicken broth to an oven-safe baking dish.",
+      "Place the chicken breasts on top of the rice.",
+      "Add chopped broccoli and onion around the chicken.",
+      "Cover and bake until the chicken is cooked through and the rice is tender.",
+      "Sprinkle with cheddar and allow it to melt before serving."
+    ]
+  },
+  {
+    "id": "beef-tacos",
+    "name": "Easy Beef Tacos",
+    "description": "Simple weeknight tacos with seasoned beef and fresh toppings.",
+    "prepTime": 15,
+    "cookTime": 15,
+    "servings": 4,
+    "category": "beef",
+    "ingredients": [
+      {
+        "id": "ground-beef",
+        "name": "Ground beef",
+        "quantity": 500,
+        "unit": "g",
+        "category": "meat"
+      },
+      {
+        "id": "taco-shells",
+        "name": "Taco shells",
+        "quantity": 8,
+        "unit": "pieces",
+        "category": "bakery"
+      },
+      {
+        "id": "romaine-lettuce",
+        "name": "Romaine lettuce",
+        "quantity": 1,
+        "unit": "head",
+        "category": "produce"
+      },
+      {
+        "id": "tomatoes",
+        "name": "Tomatoes",
+        "quantity": 2,
+        "unit": "whole",
+        "category": "produce"
+      },
+      {
+        "id": "shredded-cheese",
+        "name": "Shredded cheese",
+        "quantity": 1,
+        "unit": "cup",
+        "category": "dairy"
+      },
+      {
+        "id": "taco-seasoning",
+        "name": "Taco seasoning",
+        "quantity": 1,
+        "unit": "packet",
+        "category": "pantry"
+      }
+    ],
+    "instructions": [
+      "Heat a skillet over medium heat.",
+      "Add the ground beef and cook until browned.",
+      "Drain excess fat and stir in taco seasoning with water according to the package instructions.",
+      "Warm the taco shells.",
+      "Chop the lettuce and tomatoes.",
+      "Fill taco shells with beef and your favourite toppings."
+    ]
+  },
+  {
+    "id": "chicken-pesto-pasta",
+    "name": "Creamy Chicken Pesto Pasta",
+    "description": "A quick pasta dinner with tender chicken and a creamy pesto sauce.",
+    "prepTime": 10,
+    "cookTime": 25,
+    "servings": 4,
+    "category": "pasta",
+    "ingredients": [
+      {
+        "id": "chicken-breast",
+        "name": "Chicken breast",
+        "quantity": 2,
+        "unit": "pieces",
+        "category": "meat"
+      },
+      {
+        "id": "penne-pasta",
+        "name": "Penne pasta",
+        "quantity": 350,
+        "unit": "g",
+        "category": "pantry"
+      },
+      {
+        "id": "basil-pesto",
+        "name": "Basil pesto",
+        "quantity": 0.25,
+        "unit": "cup",
+        "category": "pantry"
+      },
+      {
+        "id": "cottage-cheese",
+        "name": "Cottage cheese",
+        "quantity": 0.5,
+        "unit": "cup",
+        "category": "dairy"
+      },
+      {
+        "id": "parmesan",
+        "name": "Parmesan cheese",
+        "quantity": 0.25,
+        "unit": "cup",
+        "category": "dairy"
+      },
+      {
+        "id": "spinach",
+        "name": "Fresh spinach",
+        "quantity": 2,
+        "unit": "cups",
+        "category": "produce"
+      }
+    ],
+    "instructions": [
+      "Bring a large pot of salted water to a boil.",
+      "Cook the pasta according to the package instructions.",
+      "Cut the chicken into bite-sized pieces and cook in a skillet until fully cooked.",
+      "Blend the cottage cheese and pesto until smooth.",
+      "Add the spinach to the skillet and allow it to wilt.",
+      "Stir in the cooked pasta and pesto sauce.",
+      "Finish with Parmesan and serve."
+    ]
+  },
+  {
+    "id": "broccoli-cheddar-soup",
+    "name": "Broccoli Cheddar Soup",
+    "description": "A cozy homemade soup with broccoli, cheddar and a creamy base.",
+    "prepTime": 15,
+    "cookTime": 30,
+    "servings": 4,
+    "category": "soup",
+    "ingredients": [
+      {
+        "id": "broccoli",
+        "name": "Broccoli",
+        "quantity": 2,
+        "unit": "heads",
+        "category": "produce"
+      },
+      {
+        "id": "yellow-onion",
+        "name": "Yellow onion",
+        "quantity": 1,
+        "unit": "whole",
+        "category": "produce"
+      },
+      {
+        "id": "garlic",
+        "name": "Garlic",
+        "quantity": 3,
+        "unit": "cloves",
+        "category": "produce"
+      },
+      {
+        "id": "vegetable-broth",
+        "name": "Vegetable broth",
+        "quantity": 3,
+        "unit": "cups",
+        "category": "pantry"
+      },
+      {
+        "id": "cottage-cheese",
+        "name": "Cottage cheese",
+        "quantity": 1,
+        "unit": "cup",
+        "category": "dairy"
+      },
+      {
+        "id": "shredded-cheddar",
+        "name": "Shredded cheddar",
+        "quantity": 1.5,
+        "unit": "cups",
+        "category": "dairy"
+      }
+    ],
+    "instructions": [
+      "Chop the broccoli and onion and mince the garlic.",
+      "Add the onion and garlic to a large pot and cook until softened.",
+      "Add the broccoli and vegetable broth.",
+      "Simmer until the broccoli is tender.",
+      "Blend the cottage cheese until smooth and stir it into the soup.",
+      "Add the shredded cheddar and stir until melted.",
+      "Season to taste and serve warm."
+    ]
+  }
+]
