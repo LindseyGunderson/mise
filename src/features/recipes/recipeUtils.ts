@@ -1,4 +1,4 @@
-import type { Recipe } from '../../types/recipe';
+import type { Recipe, RecipeCategory } from '../../types/recipe';
 
 export function matchesRecipe(recipe: Recipe, searchTerm: string): boolean {
   // Your logic here
@@ -14,4 +14,12 @@ export function matchesRecipe(recipe: Recipe, searchTerm: string): boolean {
             ingredient.name.toLowerCase().includes(searchInput)
         )
     );
+}
+
+export function matchCategory(recipe: Recipe, category: RecipeCategory | "all"): boolean {
+    if (category === "all") {
+        return true;
+    }
+
+    return recipe.category === category;
 }
