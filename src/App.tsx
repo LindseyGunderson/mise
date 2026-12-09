@@ -16,6 +16,7 @@ function App() {
 
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
 
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
 
   const searchItems = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
@@ -24,7 +25,11 @@ function App() {
   const filteredRecipes = recipes.filter(
     (recipe) =>
       matchesRecipe(recipe, searchTerm) &&
-      matchCategory(recipe, selectedCategory),
+      matchCategory(recipe, selectedCategory) && 
+      (
+        !showFavoritesOnly ||
+        favoriteIds.includes(recipe.id)
+      )
   );
 
   const toggleFavorite = (recipeId: string) => {
@@ -66,22 +71,36 @@ function App() {
         </select>
       </div>
 
-      {filteredRecipes.length > 0 ? (
-        <section className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {filteredRecipes.map((recipe) => (
-            <RecipeCard 
-              key={recipe.id} 
-              recipe={recipe} 
-              favorited={favoriteIds.includes(recipe.id)}
-              toggleFavorite={toggleFavorite}
+      <div className="mt-8">
+        <div className="flex flex-col-reverse gap-6 items-start justify-between sm:flex-row sm:items-center">
+          <h2 className="text-3xl">Your Recipes</h2>
+          <label>
+            <input
+              type="checkbox"
+              checked={showFavoritesOnly}
+              onChange={(event) => setShowFavoritesOnly(event.target.checked)}
             />
-          ))}
-        </section>
-      ) : (
-        <section className="mt-8 bg-white border border-[#e5e5ea] text-center rounded-2xl p-8 md:gap-1 md:p-12">
-          <p>No recipes found.</p>
-        </section>
-      )}
+            Show favourites only
+          </label>
+        </div>
+
+        {filteredRecipes.length > 0 ? (
+          <section className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            {filteredRecipes.map((recipe) => (
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                favorited={favoriteIds.includes(recipe.id)}
+                toggleFavorite={toggleFavorite}
+              />
+            ))}
+          </section>
+        ) : (
+          <section className="mt-8 bg-white border border-[#e5e5ea] text-center rounded-2xl p-8 md:gap-1 md:p-12">
+            <p>No recipes found.</p>
+          </section>
+        )}
+      </div>
     </main>
   );
 }
