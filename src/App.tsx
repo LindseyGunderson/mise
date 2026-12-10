@@ -80,7 +80,7 @@ function App() {
               checked={showFavoritesOnly}
               onChange={(event) => setShowFavoritesOnly(event.target.checked)}
             />
-            Show favourites only
+            Show favorites only
           </label>
         </div>
 
