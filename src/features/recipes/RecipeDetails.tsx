@@ -23,7 +23,11 @@ export function RecipeDetails({ recipe, favorited, toggleFavorite, goBack }: Rec
                     <img src={recipe.image} alt={recipe.name}  className="w-full h-64 object-cover rounded-lg border border-[#e5e5ea]" />
                 )}
                 <button aria-label={
-                    `${favorited ? "Remove" : "Add"} ${recipe.name} ${favorited ? "from" : "to"} favorites`}></button>
+                    `${favorited ? "Remove" : "Add"} ${recipe.name} ${favorited ? "from" : "to"} favorites`}
+                    aria-pressed={favorited}
+                    onClick={() => toggleFavorite(recipe.id)}>
+                    {favorited ? "Favorited" : "Add to Favorites"}
+                </button>
             
             <h1 className="text-3xl">{recipe.name}</h1>
             

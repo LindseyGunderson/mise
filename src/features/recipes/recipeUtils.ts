@@ -1,9 +1,8 @@
 import type { Recipe, RecipeCategory } from '../../types/recipe';
 
 export function matchesRecipe(recipe: Recipe, searchTerm: string): boolean {
-  // Your logic here
-  const searchInput = searchTerm.toLowerCase();
-    if (!searchInput.trim()) {
+    const searchInput = searchTerm.toLowerCase().trim();
+    if (!searchInput) {
         return true;
     }
 

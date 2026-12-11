@@ -129,4 +129,65 @@ describe("App", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("shows the existing favorite state when opening recipe details", async () => {
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    const favoriteButton = screen.getByRole("button", {
+      name: "Add Creamy Chicken & Rice to favorites",
+    });
+
+    await user.click(favoriteButton);
+
+    const recipeCard = favoriteButton.closest("article");
+
+    expect(recipeCard).not.toBeNull();
+
+    await user.click(recipeCard!);
+
+    expect(
+      screen.getByRole("button", {
+        name: "Remove Creamy Chicken & Rice from favorites",
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+
+it("allows users to toggle favorites from the recipe details page", async () => {
+  const user = userEvent.setup();
+
+  render(<App />);
+
+  const favoriteButton = screen.getByRole("button", {
+    name: "Add Creamy Chicken & Rice to favorites",
+  });
+
+  const recipeCard = favoriteButton.closest("article");
+
+  expect(recipeCard).not.toBeNull();
+
+  await user.click(recipeCard!);
+
+  const addFavoriteButton = screen.getByRole("button", {
+    name: "Add Creamy Chicken & Rice to favorites",
+  });
+
+  await user.click(addFavoriteButton);
+
+  expect(addFavoriteButton).toHaveAttribute("aria-pressed", "true");
+
+  const removeFavoriteButton = screen.getByRole("button", {
+    name: "Remove Creamy Chicken & Rice from favorites",
+  });
+
+  await user.click(removeFavoriteButton);
+
+  expect(
+    screen.getByRole("button", {
+      name: "Add Creamy Chicken & Rice to favorites",
+    }),
+  ).toHaveAttribute("aria-pressed", "false");
+});
+
 });
