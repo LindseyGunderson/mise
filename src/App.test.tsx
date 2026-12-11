@@ -64,4 +64,69 @@ describe("App", () => {
       screen.queryByText("Creamy Chicken & Rice",
       )).not.toBeInTheDocument();
   });
+
+  it("shows recipe details when a recipe is clicked", async () => {
+    const user = userEvent.setup()
+
+    render(<App />)
+
+    const favoriteButton = screen.getByRole("button", {
+      name: "Add Creamy Chicken & Rice to favorites",
+    });
+
+    const recipeCard = favoriteButton.closest("article");
+
+    expect(recipeCard).not.toBeNull();
+
+    await user.click(recipeCard!);
+
+    expect(screen.getByRole("heading", {
+      name: "Creamy Chicken & Rice",
+    })).toBeInTheDocument();
+
+    expect(
+      screen.getByText("2 pieces Chicken breast", {
+        exact: true,
+      }),
+    ).toBeInTheDocument();
+
+  })
+
+  it("returns to the recipe collection when the back button is clicked", async () => {
+    const user = userEvent.setup();
+
+    render(<App />);
+
+    // Open a recipe
+    const favoriteButton = screen.getByRole("button", {
+          name: "Add Creamy Chicken & Rice to favorites",
+        });
+
+    const recipeCard = favoriteButton.closest("article");
+
+    expect(recipeCard).not.toBeNull();
+
+    await user.click(recipeCard!);
+
+    // Find and click the back button
+    const backButton = screen.getByRole("button", {
+          name: "Back to recipes",
+        });
+
+    // Verify the recipe collection is visible again
+    await user.click(backButton);
+
+    expect(
+      screen.getByRole("heading", {
+        name: "Creamy Chicken & Rice",
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.queryByRole("button", {
+        name: "Back to recipes",
+      }),
+    ).not.toBeInTheDocument();
+  });
+
 });
