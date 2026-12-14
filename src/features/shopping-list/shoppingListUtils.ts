@@ -1,20 +1,25 @@
 
 import type { Ingredient, IngredientCategory } from "../../types/recipe";
 
+export function isSameIngredient(
+  first: Ingredient,
+  second: Ingredient
+): boolean {
+  return first.name.toLowerCase() === second.name.toLowerCase() && first.unit === second.unit
+}
+
 export function combineIngredients(
   ingredients: Ingredient[]
 ): Ingredient[] {
   return ingredients.reduce<Ingredient[]>((combinedIngredients, ingredient) => {
     const existingIngredient = combinedIngredients.find(
       (item) =>
-        item.name.toLowerCase() === ingredient.name.toLowerCase() &&
-        item.unit === ingredient.unit
+        isSameIngredient(item, ingredient)
     );
 
     if (existingIngredient) {
       return combinedIngredients.map((item) =>
-        item.name.toLowerCase() === ingredient.name.toLowerCase() &&
-        item.unit === ingredient.unit
+        isSameIngredient(item, ingredient)
           ? {
               ...item,
               quantity: item.quantity + ingredient.quantity,
