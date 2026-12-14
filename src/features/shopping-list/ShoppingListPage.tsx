@@ -30,7 +30,7 @@ const toggleRecipe = (recipeId: string) => {
         <div>
             {showGeneratedList ? (
                 <ShoppingList 
-                    ingredients={shoppingListIngredients}
+                    recipes={selectedRecipes}
                     onBack={() => setShowGeneratedList(false)} />
             ) : (
                 <RecipeSelector 
