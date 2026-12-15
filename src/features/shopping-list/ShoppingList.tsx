@@ -30,8 +30,12 @@ export function ShoppingList({
         })
     }
 
+    const resetCheckedIngredients = () => {
+        setCheckedIngredients([]);
+    }
+
   return (
-    <div className="max-w-3xl mx-auto p-4">
+    <div className="max-w-3xl mx-auto">
         <div className="text-right mb-4">
             <button
             type="button"
@@ -40,14 +44,31 @@ export function ShoppingList({
             >
             Back to Recipe Selection
             </button>
+            
         </div>
-        
-        <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Your Shopping List
-            <span> ({totalItems} items)</span>
-        </h1>
-        <p className="mt-1 mb-6 text-sm text-gray-500">
-            Ingredient list for your selected recipes.
-        </p>
+        <div className="flex justify-between items-start">
+            <div>
+                <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Your Shopping List
+                <span> ({totalItems} items)</span>
+            </h1>
+            <p className="mt-1 mb-6 text-sm text-gray-500">
+                Ingredient list for your selected recipes.
+            </p>
+            </div>
+
+            <div>
+                <button
+                    type="button"
+                    onClick={resetCheckedIngredients}
+                    disabled={checkedIngredients.length === 0}
+                    className="text-sm text-gray-500 hover:text-gray-900 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    >
+                    Clear checked items
+                </button>
+            </div>
+        </div>
+         
+       
         <div className="space-y-8">
             {Object.entries(groupedIngredients).filter(([category, items]) => items.length > 0).map(([category, items]) => (
                 <section key={category}>
