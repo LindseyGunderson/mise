@@ -83,8 +83,6 @@ function App() {
         </div>
       </nav>
       <main className="min-h-screen bg-stone-50 max-w-6xl mx-auto p-4">
-        <h1>Welcome to Mise</h1>
-        <p>Your next favourite meal starts here.</p>
 
         {currentView === "shopping-list" ? (
           <ShoppingListPage

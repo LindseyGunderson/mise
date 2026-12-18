@@ -1,3 +1,5 @@
+import type { RecipeCategory } from "../../types/recipe";
+
 export const recipeCategories: string[] = [
     "all",
     "chicken",
@@ -6,4 +8,13 @@ export const recipeCategories: string[] = [
     "vegetarian",
     "soup",
     "other"
+];
+
+export const recipeFormCategories: RecipeCategory[] = [
+  "chicken",
+  "beef",
+  "pasta",
+  "vegetarian",
+  "soup",
+  "other",
 ];
