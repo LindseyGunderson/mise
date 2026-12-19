@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# Mise
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Mise is a recipe management and meal planning application built with React and TypeScript. It helps users organize their recipes, discover meals, and simplify meal preparation by bringing recipe management and grocery shopping together in one place.
 
-Currently, two official plugins are available:
+The project is being developed with an emphasis on reusable components, maintainable code, and a straightforward user experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+### Recipe Management
+- Browse a collection of recipes.
+- Search recipes by name.
+- Filter recipes by category.
+- View individual recipe details, including ingredients and instructions.
+- Add and remove recipes from favourites.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Shopping List
+- Generate a shopping list from selected recipes.
+- Combine duplicate ingredients across multiple recipes.
+- Organize ingredients by category.
+- Adjust ingredient quantities and display common fractions.
+- Check off ingredients as you shop.
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- **React** – Component-based UI development.
+- **TypeScript** – Static typing and improved code maintainability.
+- **Vite** – Development server and build tooling.
+- **Tailwind CSS** – Utility-first styling.
+- **Vitest** – Unit and component testing.
+- **React Testing Library** – Testing component behaviour and user interactions.
+- **Storybook** – Component development and documentation.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## Development
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Mise is being developed with a component-based architecture, separating application views and reusable UI components to keep the codebase organized and easier to maintain.
+
+The project also incorporates automated testing to verify functionality and help prevent regressions as new features are introduced.
+
+## Project Status
+
+Mise is an ongoing personal development project. Core recipe browsing, filtering, favourites, recipe details, and shopping list functionality are currently implemented.
+
+Additional features and UI improvements are being developed as the application evolves.
