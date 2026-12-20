@@ -1,3 +1,6 @@
+<img width="1043" height="1369" alt="image" src="https://github.com/user-attachments/assets/da55e284-2095-485f-85d8-7e16fca9faf2" />
+
+
 # Mise
 
 Mise is a recipe management and meal planning application built with React and TypeScript. It helps users organize their recipes, discover meals, and simplify meal preparation by bringing recipe management and grocery shopping together in one place.
