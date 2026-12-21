@@ -1,61 +1,154 @@
 import type { Recipe } from "../../types/recipe";
+import { FaArrowLeft, FaHeart, FaRegHeart } from "react-icons/fa";
 
 export interface RecipeDetailsProps {
-    recipe: Recipe;
-    favorited: boolean;
-    toggleFavorite: (recipeId: string) => void;
-    goBack: () => void;
+  recipe: Recipe;
+  favorited: boolean;
+  toggleFavorite: (recipeId: string) => void;
+  goBack: () => void;
 }
 
-export function RecipeDetails({ recipe, favorited, toggleFavorite, goBack }: RecipeDetailsProps ) {
+export function RecipeDetails({
+  recipe,
+  favorited,
+  toggleFavorite,
+  goBack,
+}: RecipeDetailsProps) {
+  const totalTime = recipe.prepTime + recipe.cookTime;
 
-    const totalTime = recipe.prepTime + recipe.cookTime;
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
+      <header className="relative mb-8 rounded-2xl bg-[#F8F5EF] px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
+        <button
+          onClick={goBack}
+          className="mb-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-[#C94E27] transition-colors hover:text-[#A83E20] sm:text-base"
+        >
+          <FaArrowLeft aria-hidden="true" />
+          Back to recipes
+        </button>
 
-    return (
-        <section className="max-w-6xl mx-auto p-4">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="relative order-1 mx-auto w-full max-w-[560px] lg:order-2 lg:mx-0">
+
+            <div
+              aria-hidden="true"
+              className="absolute -left-3 -top-3 h-full w-full rotate-[-3deg] rounded-[2rem] border border-[#183C2B]/10 bg-[#DCE5D8] sm:-left-5 sm:-top-5"
+            />
+
+            {recipe.image ? (
+              <img
+                src={recipe.image}
+                alt={recipe.name}
+                className="relative z-10 aspect-square w-full rounded-[1.75rem] border-4 border-white object-cover shadow-md"
+              />
+            ) : (
+              <div className="relative z-10 aspect-square w-full rounded-[1.75rem] border-4 border-white bg-[#DCE5D8]" />
+            )}
+
             <button
-                className="mb-4 bg-slate-700 text-white px-4 py-2 rounded hover:bg-slate-900 cursor-pointer"
-                onClick={goBack}>
-                Back to recipes
+              aria-label={`${favorited ? "Remove" : "Add"} ${recipe.name} ${favorited ? "from" : "to"} favorites`}
+              aria-pressed={favorited}
+              onClick={() => toggleFavorite(recipe.id)}
+              className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full bg-[#F8F5EF] px-4 py-3 text-sm font-medium text-[#183C2B] shadow-md transition-colors hover:bg-[#DCE5D8]"
+            >
+              {favorited ? (
+                <FaHeart aria-hidden="true" className="text-xl text-[#C94E27]" />
+              ) : (
+                <FaRegHeart
+                  aria-hidden="true"
+                  className="text-xl text-[#C94E27]"
+                />
+              )}
+              {favorited ? "Saved" : "Save recipe"}
             </button>
-            <div>
-                {recipe.image && (
-                    <img src={recipe.image} alt={recipe.name}  className="w-full h-64 object-cover rounded-lg border border-[#e5e5ea]" />
-                )}
-                <button aria-label={
-                    `${favorited ? "Remove" : "Add"} ${recipe.name} ${favorited ? "from" : "to"} favorites`}
-                    aria-pressed={favorited}
-                    onClick={() => toggleFavorite(recipe.id)}>
-                    {favorited ? "Favorited" : "Add to Favorites"}
-                </button>
-            
-            <h1 className="text-3xl">{recipe.name}</h1>
-            
-            <p>{recipe.description}</p>
+          </div>
 
-            </div>
-            <div className="flex flex-col gap-4 mt-4 sm:flex-row">
-                <div>
-                    Prep Time: {recipe.prepTime} minutes
-                </div>
-                <div>Cook Time: {recipe.cookTime} minutes</div>
-                <div>Total Time: {totalTime} minutes</div>
-                <div>Serving: {recipe.servings}</div>
-            </div>
-            <div className="mt-4 flex flex-col gap-4 md:flex-row">
-                <div className="md:w-1/4">
-                    <h2 className="text-2xl my-4">Ingredients</h2>
-                    <ul className="list-disc list-inside">
-                        {recipe.ingredients.map((ingredient) => <li key={ingredient.id}>{ingredient.quantity} {ingredient.unit} {ingredient.name} </li>)}
-                    </ul>
-                </div>
-                <div className="md:w-1/2">
-                    <h2 className="text-2xl my-4">Instructions</h2>
-                    <ol className="list-decimal list-inside">
-                        {recipe.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}
-                    </ol>
-                </div>
-            </div>
-        </section>
-    );
+          <div className="order-2 mx-auto w-full max-w-xl text-center lg:order-1 lg:mx-0 lg:text-left">
+            <h1 className="mb-5 font-display text-5xl leading-[1.05] text-[#183C2B] sm:text-6xl lg:text-7xl">
+              {recipe.name}
+            </h1>
+
+            <p className="mx-auto max-w-lg text-base leading-relaxed text-[#373A35] sm:text-lg lg:mx-0">
+              {recipe.description}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <div className="my-8 grid grid-cols-2 border-y border-[#183C2B]/20 py-5 sm:grid-cols-4">
+        {[
+          { label: "Prep time", value: `${recipe.prepTime} min` },
+          { label: "Cook time", value: `${recipe.cookTime} min` },
+          { label: "Total time", value: `${totalTime} min` },
+          { label: "Servings", value: recipe.servings },
+        ].map((item) => (
+          <div
+            key={item.label}
+            className="px-3 py-2 text-center first:pl-0 last:pr-0 sm:border-r sm:border-[#183C2B]/20 sm:last:border-r-0"
+          >
+            <p className="mb-1 text-xs uppercase tracking-wider text-[#77736B]">
+              {item.label}
+            </p>
+            <p className="font-serif text-xl text-[#183C2B]">{item.value}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-12 rounded-2xl bg-[#DCE5D8]/70 p-6 sm:p-8 lg:p-10">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
+          <section
+            aria-labelledby="ingredients-heading"
+            className="md:border-r md:border-[#183C2B]/15 md:pr-10"
+          >
+            <h2
+              id="ingredients-heading"
+              className="mb-6 font-display text-3xl text-[#183C2B] sm:text-4xl"
+            >
+              Ingredients
+            </h2>
+
+            <ul className="space-y-0 text-[#183C2B]">
+              {recipe.ingredients.map((ingredient) => (
+                <li
+                  key={ingredient.id}
+                  className="flex items-center justify-between gap-4 border-b border-[#183C2B]/15 py-4 first:pt-0 last:border-0 last:pb-0"
+                >
+                  <span className="text-sm leading-relaxed sm:text-base">
+                    {ingredient.name}
+                  </span>
+
+                  <span className="shrink-0 text-sm font-medium">
+                    {ingredient.quantity} {ingredient.unit}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-labelledby="instructions-heading">
+            <h2
+              id="instructions-heading"
+              className="mb-6 font-display text-3xl text-[#183C2B] sm:text-4xl"
+            >
+              Instructions
+            </h2>
+
+            <ol className="space-y-5">
+              {recipe.instructions.map((instruction, index) => (
+                <li key={index} className="flex items-start gap-4">
+                  <span className="shrink-0 font-display text-xl text-[#183C2B]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <p className="pt-0.5 text-sm leading-relaxed text-[#373A35] sm:text-base">
+                    {instruction}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
+  );
 }
