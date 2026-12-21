@@ -1,5 +1,6 @@
 import type { Recipe } from "../types/recipe";
 import { useState, useEffect } from "react";
+import { FaHeart, FaRegHeart } from "react-icons/fa";
 
 export interface RecipeCardProps {
   recipe: Recipe;
@@ -42,7 +43,7 @@ export function RecipeCard({
           alt={recipe.name}
           onError={() => setImageFailed(true)}
           className="
-              absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105  
+              absolute inset-0 h-full w-full object-cover transition-transform duration-500 rounded-2xl border-3 border-white group-hover:scale-105  
             "
         />
       ) : (
@@ -51,6 +52,7 @@ export function RecipeCard({
           absolute inset-0 flex flex-col
           items-center justify-center gap-3
           bg-[#DCE5D8] text-[#355541]
+          border-3 border-white rounded-2xl
         "
         >
           <span className="font-serif text-xl font-semibold">mise</span>
@@ -59,10 +61,10 @@ export function RecipeCard({
       <div
         className="
           absolute inset-x-0 bottom-0
-          h-[50%]
+          h-full
           bg-linear-to-t
           from-[#102719]/95
-          via-[#183C2B]/85
+          via-[#183C2B]/20
           to-transparent
           pointer-events-none
         "
@@ -87,16 +89,11 @@ export function RecipeCard({
           hover:bg-[#C94E27] hover:text-white
         "
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill={favorited ? "currentColor" : "none"}
-          stroke="currentColor"
-          strokeWidth="1.8"
-          className="h-5 w-5"
-          aria-hidden="true"
-        >
-          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
-        </svg>
+        {favorited ? (
+          <FaHeart aria-hidden="true" className="h-5 w-5" />
+        ) : (
+          <FaRegHeart aria-hidden="true" className="h-5 w-5" />
+        )}
       </button>
 
       <div className="absolute inset-x-0 bottom-0 z-1 flex flex-col gap-3 p-4 md:p-5 text-white">
@@ -115,11 +112,20 @@ export function RecipeCard({
         <div
           className="
           flex flex-wrap items-center gap-x-4 gap-y-2
-          text-sm font-medium text-white/95
+          text-sm font-medium
+           text-white/95
         "
         >
           <span className="flex items-center gap-2">
-            {totalTime} mins
+            {recipe.prepTime} mins 
+          </span>
+
+          <span className="flex items-center gap-2">
+              {recipe.cookTime} mins 
+          </span>
+
+          <span className="flex items-center gap-2">
+            {recipe.servings} servings
           </span>
         </div>
       </div>

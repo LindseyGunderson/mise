@@ -1,5 +1,11 @@
+
 import type { Recipe } from "../../types/recipe";
-import { isSameIngredient, combineIngredients, formatQuantity, groupIngredientsByCategory } from "./shoppingListUtils";
+import {
+  isSameIngredient,
+  combineIngredients,
+  formatQuantity,
+  groupIngredientsByCategory,
+} from "./shoppingListUtils";
 import { useState } from "react";
 
 export interface ShoppingListProps {
@@ -8,142 +14,186 @@ export interface ShoppingListProps {
 }
 
 export function ShoppingList({
-    recipes,
-    onBack,
+  recipes,
+  onBack,
 }: ShoppingListProps) {
+  const combinedIngredients = combineIngredients(
+    recipes.flatMap((recipe) => recipe.ingredients),
+  );
 
-    const combinedIngredients = combineIngredients(recipes.flatMap((recipe) => recipe.ingredients));
+  const groupedIngredients = groupIngredientsByCategory(combinedIngredients);
 
-    const groupedIngredients = groupIngredientsByCategory(combinedIngredients);
+  const [checkedIngredients, setCheckedIngredients] = useState<string[]>([]);
 
-    const [checkedIngredients, setCheckedIngredients] = useState<string[]>([]);
+  const totalItems = combinedIngredients.length;
+  const checkedCount = checkedIngredients.length;
 
-    const totalItems = combinedIngredients.length;
+  const categoryOrder = [
+    "Produce",
+    "Meat & Protein",
+    "Dairy",
+    "Pantry",
+  ];
 
-    const toggleIngredients = (ingredientKey: string) => {
-        setCheckedIngredients((previous) => {
-            if(previous.includes(ingredientKey)) {
-                return previous.filter((key) => key !== ingredientKey)
-            }
+  const sortedCategories = Object.entries(groupedIngredients)
+    .filter(([, items]) => items.length > 0)
+    .sort(([a], [b]) => {
+      const aIndex = categoryOrder.indexOf(a);
+      const bIndex = categoryOrder.indexOf(b);
 
-            return [...previous, ingredientKey]
-        })
-    }
+      return (
+        (aIndex === -1 ? 999 : aIndex) -
+        (bIndex === -1 ? 999 : bIndex)
+      );
+    });
 
-    const resetCheckedIngredients = () => {
-        setCheckedIngredients([]);
-    }
+  const toggleIngredients = (ingredientKey: string) => {
+    setCheckedIngredients((previous) =>
+      previous.includes(ingredientKey)
+        ? previous.filter((key) => key !== ingredientKey)
+        : [...previous, ingredientKey],
+    );
+  };
+
+  const resetCheckedIngredients = () => {
+    setCheckedIngredients([]);
+  };
 
   return (
-    <div className="max-w-3xl mx-auto">
-        <div className="text-right mb-4">
-            <button
-            type="button"
-            onClick={onBack}
-            className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
-            >
-            Back to Recipe Selection
-            </button>
-            
-        </div>
-        <div className="flex justify-between items-start">
-            <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-gray-900">Your Shopping List
-                <span> ({totalItems} items)</span>
-            </h1>
-            <p className="mt-1 mb-6 text-sm text-gray-500">
-                Ingredient list for your selected recipes.
-            </p>
-            </div>
+    <div className="mx-auto w-full max-w-3xl px-4 py-8 md:px-6">
+      {/* Header */}
+      <div className="mb-8 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight text-[#183C2B] md:text-4xl">
+            Your shopping list
+          </h1>
 
-            <div>
-                <button
-                    type="button"
-                    onClick={resetCheckedIngredients}
-                    disabled={checkedIngredients.length === 0}
-                    className="text-sm text-gray-500 hover:text-gray-900 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          <p className="mt-2 text-sm text-[#183C2B]/60">
+            Everything you need for your selected recipes.
+          </p>
+
+          <p className="mt-2 text-sm font-medium text-[#183C2B]/70">
+            {totalItems} {totalItems === 1 ? "item" : "items"} total
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onBack}
+          className="
+            h-fit shrink-0 rounded-xl
+            border border-[#183C2B]/20
+            px-4 py-2.5 text-sm font-medium
+            text-[#183C2B]
+            transition-colors hover:bg-[#DCE5D8]/50
+          "
+        >
+          Back
+        </button>
+      </div>
+
+      {/* Shopping list actions */}
+      <div className="mb-6 flex justify-end">
+        <button
+          type="button"
+          onClick={resetCheckedIngredients}
+          disabled={checkedCount === 0}
+          className="
+            text-sm font-medium text-[#183C2B]/60
+            transition-colors hover:text-[#C94E27]
+            disabled:cursor-not-allowed disabled:opacity-40
+          "
+        >
+          Clear checked items
+        </button>
+      </div>
+
+      {/* Ingredients */}
+      <div className="space-y-8">
+        {sortedCategories.map(([category, items]) => {
+          const checkedInCategory = items.filter((ingredient) => {
+            const key = `${ingredient.name}-${ingredient.unit}`;
+            return checkedIngredients.includes(key);
+          }).length;
+
+          return (
+            <section key={category}>
+              <div className="mb-3 flex items-center justify-between border-b border-[#183C2B]/15 pb-2">
+                <h2 className="text-lg font-semibold text-[#183C2B]">
+                  {category}
+                </h2>
+
+                <span className="text-xs font-medium text-[#183C2B]/50">
+                  {checkedInCategory}/{items.length} {items.length > 1 ? "items" : "item"}
+                </span>
+              </div>
+
+              <ul className="divide-y divide-[#183C2B]/10">
+                {items.map((ingredient) => {
+                  const ingredientKey = `${ingredient.name}-${ingredient.unit}`;
+                  const isChecked = checkedIngredients.includes(ingredientKey);
+
+                  const ingredientRecipes = recipes.filter((recipe) =>
+                    recipe.ingredients.some((recipeIngredient) =>
+                      isSameIngredient(recipeIngredient, ingredient),
+                    ),
+                  );
+
+                  return (
+                    <li
+                      key={ingredientKey}
+                      className="flex items-center justify-between gap-3 py-3"
                     >
-                    Clear checked items
-                </button>
-            </div>
-        </div>
-         
-       
-        <div className="space-y-8">
-            {Object.entries(groupedIngredients).filter(([category, items]) => items.length > 0).map(([category, items]) => (
-                <section key={category}>
-                    <h2 className="text-lg font-semibold uppercase">{category}</h2>
+                      <label className="flex min-w-0 cursor-pointer items-center gap-3">
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => toggleIngredients(ingredientKey)}
+                          className="
+                            size-5 shrink-0 cursor-pointer
+                            rounded border-[#183C2B]/30
+                            accent-[#C94E27]
+                            focus:ring-2 focus:ring-[#C94E27]/30
+                          "
+                        />
 
-                    <ul className="divide-y divide-gray-200">
-                        {items.map((ingredient) => {
-                            
-                            const ingredientKey = `${ingredient.name}-${ingredient.unit}`
-                            const isChecked = checkedIngredients.includes(ingredientKey)
-                            
-                            const ingredientRecipes = recipes.filter((recipe) =>
-                                recipe.ingredients.some((recipeIngredient) =>
-                                    isSameIngredient(recipeIngredient, ingredient)
-                                )
-                            )
+                        <div className="flex min-w-0 flex-col">
+                          <span
+                            className={`text-sm font-medium transition-colors ${
+                              isChecked
+                                ? "text-[#183C2B]/40 line-through"
+                                : "text-[#183C2B]"
+                            }`}
+                          >
+                            {ingredient.name}
+                          </span>
 
-                            return (
-                              <li
-                                key={ingredientKey}
-                                className="flex items-center justify-between py-3"
-                              >
-                                <label className="flex items-center gap-3 cursor-pointer">
-                                    <input
-                                        type="checkbox"
-                                        checked={isChecked}
-                                        onChange={() =>
-                                        toggleIngredients(ingredientKey)
-                                        }
-                                        className="sr-only"
-                                    />
-                                    <span 
-                                    className={`flex size-5 items-center justify-center rounded-md border transition-all duration-200
-                                    ${isChecked ? "bg-gray-900 border-gray-900" : "bg-white border-gray-300"}
-                                    `}>
-                                        {isChecked && (
-                                            <svg
-                                                viewBox="0 0 16 16"
-                                                className="size-3.5 text-white animate-in"
-                                                fill="none"
-                                            >
-                                                <path
-                                                    d="M3 8L6.5 11.5L13 4.5"
-                                                    stroke="currentColor"
-                                                    strokeWidth="2"
-                                                    strokeLinecap="round"
-                                                    strokeLinejoin="round"
-                                                />
-                                            </svg>
-                                        )}
-                                    </span>
-                                    <div className="flex flex-col">
-                                        <span 
-                                        className={`text-sm font-medium transition-colors duration-200 ${isChecked ? "text-gray-400 line-through" : " text-gray-800"}`}>
-                                        {ingredient.name}
-                                        </span>
-                                        <span className="text-xs text-gray-500 mt-1">{ingredientRecipes.map((recipe) => recipe.name).join(" · ")}</span>
-                                    </div>
-                                </label>
+                          <span className="mt-1 text-xs text-[#183C2B]/50">
+                            {ingredientRecipes
+                              .map((recipe) => recipe.name)
+                              .join(" · ")}
+                          </span>
+                        </div>
+                      </label>
 
-                                <span className={`text-sm ${isChecked ? "text-gray-300" : "text-gray-500"}`}>
-                                  {formatQuantity(ingredient.quantity)}{" "}
-                                  {ingredient.unit}
-                                </span>
-                              </li>
-                            );
-                        }
-                    )}
-                    </ul>
-                </section>
-            ))
-        }
-        </div>
-
+                      <span
+                        className={`shrink-0 text-sm font-medium ${
+                          isChecked
+                            ? "text-[#183C2B]/30 line-through"
+                            : "text-[#183C2B]/70"
+                        }`}
+                      >
+                        {formatQuantity(ingredient.quantity)}
+                        {ingredient.unit ? ` ${ingredient.unit}` : ""}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
     </div>
-
-  )
+  );
 }
