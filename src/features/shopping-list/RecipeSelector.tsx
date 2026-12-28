@@ -97,8 +97,8 @@ export function RecipeSelector({
                   <div
                     className="
                       h-24 w-24 shrink-0
-                      overflow-hidden rounded-lg
-                      bg-[#DCE5D8]
+                      overflow-hidden p-1 rounded-2xl border border-[#183C2B]/40
+                      bg-white
                       sm:h-28 sm:w-32
                     "
                   >
@@ -107,7 +107,7 @@ export function RecipeSelector({
                         src={recipe.image}
                         alt=""
                         className="
-                        h-full w-full object-cover
+                        h-full w-full object-cover rounded-xl border border-[#183C2B]/40 
                         transition-transform duration-300
                         group-hover:scale-105
                       "
@@ -116,6 +116,7 @@ export function RecipeSelector({
                       <div
                         className="
                         flex h-full w-full
+                        rounded-xl border border-[#183C2B]/20
                         items-center justify-center
                         text-[#355541]
                       "
