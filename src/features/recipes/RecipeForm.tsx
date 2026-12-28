@@ -1,4 +1,4 @@
-import type { Recipe, RecipeCategory } from "../../types/recipe";
+import type { Recipe, RecipeCategory, Ingredient, IngredientCategory } from "../../types/recipe";
 import { useState } from "react";
 import { recipeFormCategories } from "./recipeCategories";
 
@@ -14,6 +14,16 @@ export function RecipeForm({
     onCancel,
 }: RecipeFormProps ) {
 
+    const categoryOrder = [
+        "Produce",
+        "Meat & Protein",
+        "Dairy",
+        "Pantry",
+        "Frozen",
+        "Bakery",
+        "Other",
+    ];
+
     const [name, setName] = useState(recipe?.name ?? "")
     const [description, setDescription] = useState(recipe?.description ?? "")
 
@@ -23,75 +33,310 @@ export function RecipeForm({
 
     const [category, setCategory] = useState<RecipeCategory>(recipe?.category ?? "other")
 
-    return (
-        <section>
-            <h1>{recipe ? "Edit" : "Add"} Recipe</h1>
+    const [ingredients, setIngredients] = useState<Ingredient[]>(
+        recipe?.ingredients ?? [
+            createEmptyIngredient(),
+            createEmptyIngredient(),
+            createEmptyIngredient(),
+        ]
+    );
 
-            <div>
-                <label htmlFor="recipe-name">Recipe Name</label>
-                <input
-                    id="recipe-name"
-                    type="text"
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                    placeholder="Enter recipe name"
-                />
+    function createEmptyIngredient(): Ingredient {
+        return {
+            id: crypto.randomUUID(),
+            name: "",
+            quantity: 0,
+            unit: "",
+            category: "other",
+        };
+    }
 
-                <label htmlFor="recipe-description">Recipe Description</label>
-                <textarea
-                    id="recipe-description"
-                    value={description}
-                    onChange={(event) => setDescription(event.target.value)}
-                    placeholder="Describe your recipe..."
-                />
+    function addIngredient() {
 
-                <label htmlFor="prep-time">Prep Time</label>
-                <input 
-                    id="prep-time"
-                    type="number" 
-                    value={prepTime} 
-                    onChange={(event) => setPrepTime(Number(event.target.value))}
-                    placeholder="Prep Time for meal"
-                />
+        setIngredients((previousIngredients) => {
+           return [
+                ...previousIngredients,
+                createEmptyIngredient(),
+            ]
+        });
+    }
 
-                <label htmlFor="cook-time">Cook Time</label>
-                <input 
-                    id="cook-time"
-                    type="number" 
-                    value={cookTime} 
-                    onChange={(event) => setCookTime(Number(event.target.value))}
-                    placeholder="Cook Time for meal"
-                />
+    
+return (
+  <section className="mx-auto max-w-5xl px-5 py-10 sm:px-8 lg:px-10">
 
-                <label htmlFor="servings">Servings</label>
-                <input 
-                    id="servings"
-                    type="number" 
-                    value={servings} 
-                    onChange={(event) => setServings(Number(event.target.value))}
-                    placeholder="Serving size for meal"
-                />
+    <header className="mb-10">
+      <h1 className="text-4xl font-semibold tracking-tight text-[#183C2B] sm:text-5xl">
+        {recipe ? "Edit Recipe" : "Add a Recipe"}
+      </h1>
 
-                <label htmlFor="recipe-category">Category</label>
-                <select
-                    id="recipe-category"
-                    value={category}
-                    onChange={(event) => setCategory(event.target.value as RecipeCategory)}>
+      <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#183C2B]/70 sm:text-base">
+        {recipe
+          ? "Make a few changes and keep your recipe collection up to date."
+          : "Save a recipe to your personal collection."}
+      </p>
+    </header>
 
-                    {recipeFormCategories.map((category) => 
-                        <option 
-                            key={category}
-                            value={category}>
-                                { category }
-                        </option>
-                    )}
-                </select>
+    <div className="space-y-6">
+
+      <section className="rounded-2xl border border-[#183C2B]/10 bg-[#F8F5EF] p-5 sm:p-8">
+        <div className="mb-7">
+          <h2 className="text-2xl font-semibold text-[#C94E27]">
+            About this recipe
+          </h2>
+        </div>
+
+        <div className="space-y-5">
+
+          <div className="space-y-2">
+            <label htmlFor="recipe-name" className="text-sm font-medium text-[#183C2B]">
+              Recipe name
+            </label>
+            <input
+              id="recipe-name"
+              type="text"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="e.g. Creamy Chicken & Rice"
+              className="w-full rounded-xl border border-[#183C2B]/15 bg-white px-4 py-3 text-sm text-[#183C2B] outline-none transition focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="recipe-description" className="text-sm font-medium text-[#183C2B]">
+              Description
+            </label>
+            <textarea
+              id="recipe-description"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              placeholder="What makes this recipe worth saving?"
+              rows={3}
+              className="w-full resize-y rounded-xl border border-[#183C2B]/15 bg-white px-4 py-3 text-sm text-[#183C2B] outline-none transition placeholder:text-[#183C2B]/40 focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+            <div className="space-y-2">
+              <label htmlFor="prep-time" className="text-sm font-medium text-[#183C2B]">
+                Prep time (minutes)
+              </label>
+              <input
+                id="prep-time"
+                type="number"
+                min="0"
+                value={prepTime}
+                onChange={(event) => setPrepTime(Number(event.target.value))}
+                className="w-full rounded-xl border border-[#183C2B]/15 bg-white px-4 py-3 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+              />
             </div>
 
+            <div className="space-y-2">
+              <label htmlFor="cook-time" className="text-sm font-medium text-[#183C2B]">
+                Cook time (minutes)
+              </label>
+              <input
+                id="cook-time"
+                type="number"
+                min="0"
+                value={cookTime}
+                onChange={(event) => setCookTime(Number(event.target.value))}
+                className="w-full rounded-xl border border-[#183C2B]/15 bg-white px-4 py-3 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+              />
+            </div>
 
-            <button type ="button" onClick={onCancel}>
-                Cancel
-            </button>
-        </section>
-    )
+            <div className="space-y-2">
+              <label htmlFor="servings" className="text-sm font-medium text-[#183C2B]">
+                Servings
+              </label>
+              <input
+                id="servings"
+                type="number"
+                min="1"
+                value={servings}
+                onChange={(event) => setServings(Number(event.target.value))}
+                className="w-full rounded-xl border border-[#183C2B]/15 bg-white px-4 py-3 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label htmlFor="recipe-category" className="text-sm font-medium text-[#183C2B]">
+                Category
+              </label>
+              <select
+                id="recipe-category"
+                value={category}
+                onChange={(event) => setCategory(event.target.value as RecipeCategory)}
+                className="w-full cursor-pointer rounded-xl border border-[#183C2B]/15 bg-white px-4 py-3 text-sm capitalize text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+              >
+                {recipeFormCategories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-[#183C2B]/10 bg-[#F8F5EF] p-5 sm:p-8">
+        <div className="mb-6">
+          <h2 className="text-2xl font-semibold text-[#C94E27]">
+            What you'll need
+          </h2>
+          <p className="mt-2 text-sm text-[#183C2B]/60">
+            Add the ingredients and quantities for your recipe.
+          </p>
+        </div>
+
+        <div  className="rounded-xl text-left flex flex-col gap-4">
+          {ingredients.map((ingredient) => (
+            <div
+                key={ingredient.id}
+                className="rounded-xl border border-[#183C2B]/10 bg-white p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
+            >
+                <div className="mb-3">
+                    <label
+                        htmlFor={`ingredient-name-${ingredient.id}`}
+                        className="text-sm font-medium text-[#183C2B]"
+                    >
+                        Ingredient name
+                    </label>
+                    <input
+                        id={`ingredient-name-${ingredient.id}`}
+                        type="text"
+                        value={ingredient.name}
+                        placeholder="e.g. Chicken breast"
+                        onChange={(event) => {
+                            setIngredients((previousIngredients) =>
+                                previousIngredients.map((item) =>
+                                    item.id === ingredient.id
+                                        ? { ...item, name: event.target.value }
+                                        : item
+                                )
+                            );
+                        }}
+                        className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                        />
+                </div>
+                <div className="mb-3">
+                    <label
+                        htmlFor={`ingredient-quantity-${ingredient.id}`}
+                        className="text-sm font-medium text-[#183C2B]"
+                    >
+                        Quantity
+                    </label>
+                    <input
+                        id={`ingredient-quantity-${ingredient.id}`}
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={ingredient.quantity}
+                        placeholder="e.g. 2, 0.5"
+                        onChange={(event) => {
+                            setIngredients((previousIngredients) =>
+                                previousIngredients.map((item) =>
+                                    item.id === ingredient.id
+                                        ? { ...item, quantity: Number(event.target.value) }
+                                        : item
+                                )
+                            );
+                        }}
+                        className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                        />
+                </div>
+
+                 <div className="mb-3">
+                    <label
+                        htmlFor={`ingredient-measurement-${ingredient.id}`}
+                        className="text-sm font-medium text-[#183C2B]"
+                    >
+                        Measurement
+                    </label>
+                    <input
+                        id={`ingredient-measurement-${ingredient.id}`}
+                        type="text"
+                        value={ingredient.unit}
+                        placeholder="e.g. cup, grams"
+                         onChange={(event) => {
+                            setIngredients((previousIngredients) =>
+                                previousIngredients.map((item) =>
+                                    item.id === ingredient.id
+                                        ? { ...item, unit: event.target.value }
+                                        : item
+                                )
+                            );
+                        }}
+                        className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                        />
+                </div>
+
+                <div className="mb-3">
+                    <label
+                        htmlFor={`ingredient-category-${ingredient.id}`}
+                        className="text-sm font-medium text-[#183C2B]"
+                    >
+                        Category
+                    </label>
+                    <select 
+                        id={`ingredient-category-${ingredient.id}`} 
+                        className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                        value={ingredient.category}
+                        onChange={(event) => {
+                            setIngredients((previousIngredients) =>
+                                previousIngredients.map((item) => 
+                                    item.id === ingredient.id ?
+                                        { ...item, category: event.target.value as IngredientCategory }
+                                    : item
+                                )
+                            )
+                        }}
+                    >
+                        {categoryOrder.map((category) => (
+                            <option 
+                                key={category}
+                                value={category}
+                                >
+                                    {category}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+            </div>
+        ))}
+          <button
+            type="button"
+            onClick={addIngredient}
+            className="rounded-full bg-[#183C2B] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#24543D]"
+          >
+            + Add Ingredient
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <div className="mt-8 flex flex-col-reverse justify-end gap-3 sm:flex-row">
+      <button
+        type="button"
+        onClick={onCancel}
+        className="rounded-full border border-[#183C2B]/25 px-7 py-3 text-sm font-medium text-[#183C2B] transition hover:bg-[#183C2B]/5"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        className="rounded-full bg-[#183C2B] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#24543D]"
+      >
+        Save Recipe
+      </button>
+    </div>
+
+  </section>
+);
+
 }
