@@ -1,6 +1,10 @@
 import type { Recipe, RecipeCategory, Ingredient, IngredientCategory } from "../../types/recipe";
 import { useState } from "react";
-import { recipeFormCategories } from "./recipeCategories";
+import {
+  recipeFormCategories,
+  ingredientCategories,
+} from "./recipeCategories";
+import { FiTrash2 } from "react-icons/fi";
 
 interface RecipeFormProps {
     recipe?: Recipe;
@@ -13,16 +17,6 @@ export function RecipeForm({
     onSubmit,
     onCancel,
 }: RecipeFormProps ) {
-
-    const categoryOrder = [
-        "Produce",
-        "Meat & Protein",
-        "Dairy",
-        "Pantry",
-        "Frozen",
-        "Bakery",
-        "Other",
-    ];
 
     const [name, setName] = useState(recipe?.name ?? "")
     const [description, setDescription] = useState(recipe?.description ?? "")
@@ -38,6 +32,13 @@ export function RecipeForm({
             createEmptyIngredient(),
             createEmptyIngredient(),
             createEmptyIngredient(),
+        ]
+    );
+
+    const [instructions, setInstructions] = useState<string[]>(
+        recipe?.instructions ?? [
+            "",
+            ""
         ]
     );
 
@@ -61,7 +62,25 @@ export function RecipeForm({
         });
     }
 
-    
+    function removeIngredient(ingredientId: string) {
+      setIngredients((previousIngredients) => {
+         return previousIngredients.filter((ingredient) => ingredient.id !== ingredientId)
+        });
+    }
+
+    function addInstruction() {
+        setInstructions((previousInstructions) => [
+            ...previousInstructions,
+            "",
+        ]);
+    }
+
+    function removeInstruction(index: number){
+        setInstructions((previousInstructions) => {
+            return previousInstructions.filter((instruction, currentIndex) => currentIndex !== index)
+        })
+    }
+
 return (
   <section className="mx-auto max-w-5xl px-5 py-10 sm:px-8 lg:px-10">
 
@@ -192,127 +211,197 @@ return (
           </p>
         </div>
 
-        <div  className="rounded-xl text-left flex flex-col gap-4">
+        <div  className="rounded-xl flex flex-col gap-4">
           {ingredients.map((ingredient) => (
-            <div
-                key={ingredient.id}
-                className="rounded-xl border border-[#183C2B]/10 bg-white p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
-            >
-                <div className="mb-3">
-                    <label
-                        htmlFor={`ingredient-name-${ingredient.id}`}
-                        className="text-sm font-medium text-[#183C2B]"
-                    >
-                        Ingredient name
-                    </label>
-                    <input
-                        id={`ingredient-name-${ingredient.id}`}
-                        type="text"
-                        value={ingredient.name}
-                        placeholder="e.g. Chicken breast"
-                        onChange={(event) => {
-                            setIngredients((previousIngredients) =>
-                                previousIngredients.map((item) =>
-                                    item.id === ingredient.id
-                                        ? { ...item, name: event.target.value }
-                                        : item
-                                )
-                            );
-                        }}
-                        className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
-                        />
-                </div>
-                <div className="mb-3">
-                    <label
-                        htmlFor={`ingredient-quantity-${ingredient.id}`}
-                        className="text-sm font-medium text-[#183C2B]"
-                    >
-                        Quantity
-                    </label>
-                    <input
-                        id={`ingredient-quantity-${ingredient.id}`}
-                        type="number"
-                        min="0"
-                        step="any"
-                        value={ingredient.quantity}
-                        placeholder="e.g. 2, 0.5"
-                        onChange={(event) => {
-                            setIngredients((previousIngredients) =>
-                                previousIngredients.map((item) =>
-                                    item.id === ingredient.id
-                                        ? { ...item, quantity: Number(event.target.value) }
-                                        : item
-                                )
-                            );
-                        }}
-                        className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
-                        />
-                </div>
+            <div className="rounded-xl border border-[#183C2B]/10 bg-white p-4 flex items-center gap-2">
+                <div
+                    key={ingredient.id}
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left "
+                >
+                    <div className="mb-3">
+                        <label
+                            htmlFor={`ingredient-name-${ingredient.id}`}
+                            className="text-sm font-medium text-[#183C2B]"
+                        >
+                            Ingredient name
+                        </label>
+                        <input
+                            id={`ingredient-name-${ingredient.id}`}
+                            type="text"
+                            value={ingredient.name}
+                            placeholder="e.g. Chicken breast"
+                            onChange={(event) => {
+                                setIngredients((previousIngredients) =>
+                                    previousIngredients.map((item) =>
+                                        item.id === ingredient.id
+                                            ? { ...item, name: event.target.value }
+                                            : item
+                                    )
+                                );
+                            }}
+                            className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                            />
+                    </div>
+                    <div className="mb-3">
+                        <label
+                            htmlFor={`ingredient-quantity-${ingredient.id}`}
+                            className="text-sm font-medium text-[#183C2B]"
+                        >
+                            Quantity
+                        </label>
+                        <input
+                            id={`ingredient-quantity-${ingredient.id}`}
+                            type="number"
+                            min="0"
+                            step="any"
+                            value={ingredient.quantity}
+                            placeholder="e.g. 2, 0.5"
+                            onChange={(event) => {
+                                setIngredients((previousIngredients) =>
+                                    previousIngredients.map((item) =>
+                                        item.id === ingredient.id
+                                            ? { ...item, quantity: Number(event.target.value) }
+                                            : item
+                                    )
+                                );
+                            }}
+                            className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                            />
+                    </div>
 
-                 <div className="mb-3">
-                    <label
-                        htmlFor={`ingredient-measurement-${ingredient.id}`}
-                        className="text-sm font-medium text-[#183C2B]"
-                    >
-                        Measurement
-                    </label>
-                    <input
-                        id={`ingredient-measurement-${ingredient.id}`}
-                        type="text"
-                        value={ingredient.unit}
-                        placeholder="e.g. cup, grams"
-                         onChange={(event) => {
-                            setIngredients((previousIngredients) =>
-                                previousIngredients.map((item) =>
-                                    item.id === ingredient.id
-                                        ? { ...item, unit: event.target.value }
-                                        : item
-                                )
-                            );
-                        }}
-                        className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
-                        />
-                </div>
+                    <div className="mb-3">
+                        <label
+                            htmlFor={`ingredient-measurement-${ingredient.id}`}
+                            className="text-sm font-medium text-[#183C2B]"
+                        >
+                            Measurement
+                        </label>
+                        <input
+                            id={`ingredient-measurement-${ingredient.id}`}
+                            type="text"
+                            value={ingredient.unit}
+                            placeholder="e.g. cup, grams"
+                            onChange={(event) => {
+                                setIngredients((previousIngredients) =>
+                                    previousIngredients.map((item) =>
+                                        item.id === ingredient.id
+                                            ? { ...item, unit: event.target.value }
+                                            : item
+                                    )
+                                );
+                            }}
+                            className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                            />
+                    </div>
 
-                <div className="mb-3">
-                    <label
-                        htmlFor={`ingredient-category-${ingredient.id}`}
-                        className="text-sm font-medium text-[#183C2B]"
-                    >
-                        Category
-                    </label>
-                    <select 
-                        id={`ingredient-category-${ingredient.id}`} 
-                        className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
-                        value={ingredient.category}
-                        onChange={(event) => {
-                            setIngredients((previousIngredients) =>
-                                previousIngredients.map((item) => 
-                                    item.id === ingredient.id ?
-                                        { ...item, category: event.target.value as IngredientCategory }
-                                    : item
+                    <div className="mb-3">
+                        <label
+                            htmlFor={`ingredient-category-${ingredient.id}`}
+                            className="text-sm font-medium text-[#183C2B]"
+                        >
+                            Category
+                        </label>
+                        <select 
+                            id={`ingredient-category-${ingredient.id}`} 
+                            className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                            value={ingredient.category}
+                            onChange={(event) => {
+                                setIngredients((previousIngredients) =>
+                                    previousIngredients.map((item) => 
+                                        item.id === ingredient.id ?
+                                            { ...item, category: event.target.value as IngredientCategory }
+                                        : item
+                                    )
                                 )
-                            )
-                        }}
+                            }}
+                        >
+                            {ingredientCategories.map((category) => (
+                                <option key={category.value} value={category.value}>
+                                    {category.label}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                
+                </div>
+                <div>
+                    <button
+                        type="button"
+                        onClick={() => removeIngredient(ingredient.id)}
+                        aria-label={`Remove ${ingredient.name || "ingredient"}`}
+                        className="cursor-pointer rounded-md p-2 text-[#183C2B]/50 transition hover:bg-red-50 hover:text-red-600"
                     >
-                        {categoryOrder.map((category) => (
-                            <option 
-                                key={category}
-                                value={category}
-                                >
-                                    {category}
-                            </option>
-                        ))}
-                    </select>
+                        <FiTrash2 size={18} />
+                    </button>
                 </div>
             </div>
-        ))}
+            ))}
           <button
             type="button"
             onClick={addIngredient}
             className="rounded-full bg-[#183C2B] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#24543D]"
           >
             + Add Ingredient
+          </button>
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-[#183C2B]/10 bg-[#F8F5EF] p-5 sm:p-8">
+        <div className="mb-6">
+          <h2 className="text-2xl font-semibold text-[#C94E27]">
+            How to make the recipe
+          </h2>
+          <p className="mt-2 text-sm text-[#183C2B]/60">
+            Add the instructions to follow for your recipe.
+          </p>
+        </div>
+
+        <div  className="rounded-xl flex flex-col gap-4">
+          {instructions.map((instruction, index) => (
+            <div key={index} className="rounded-xl border border-[#183C2B]/10 bg-white p-4 flex flex-row gap-2">
+                <div
+                   
+                    className="w-full"
+                >
+                    <div className="mb-3">
+                        <label
+                            htmlFor={`instruction-${index}`}
+                            className="text-sm font-medium text-[#183C2B]"
+                        >
+                            {`#${index + 1}`}
+                        </label>
+                        <textarea
+                            id={`instruction-${index}`}
+                            value={instruction}
+                            onChange={(event) =>
+                                setInstructions((previousInstructions) =>
+                                    previousInstructions.map((instruction, currentIndex) => {
+                                        return currentIndex === index ? event.target.value : instruction;
+                                    })
+                                )
+                            }
+                            placeholder="e.g. Pre-head oven to 375 degrees"
+                            className="w-full h-20 rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                            />
+                    </div>
+                </div>
+                <div>
+                    <button
+                        type="button"
+                        onClick={() => removeInstruction(index)}
+                        className="cursor-pointer rounded-md p-2 text-[#183C2B]/50 transition hover:bg-red-50 hover:text-red-600"
+                    >
+                        <FiTrash2 size={18} />
+                    </button>
+                </div>
+            </div>
+            ))}
+          <button
+            type="button"
+            onClick={addInstruction}
+            className="rounded-full bg-[#183C2B] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#24543D]"
+          >
+            + Add Instruction
           </button>
         </div>
       </section>
