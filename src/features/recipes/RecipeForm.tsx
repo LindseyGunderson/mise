@@ -42,6 +42,12 @@ export function RecipeForm({
         ]
     );
 
+    const [errors, setErrors] = useState<{
+        name?: string;
+        ingredients?: string;
+        instructions?: string;
+    }>({});
+
     function createEmptyIngredient(): Ingredient {
         return {
             id: crypto.randomUUID(),
@@ -81,6 +87,51 @@ export function RecipeForm({
         })
     }
 
+    function handleSubmit() {
+        const validIngredients = ingredients.filter((ingredient) => ingredient.name.trim())
+
+        const validInstructions = instructions.filter((instruction) => instruction.trim())
+        
+        const newErrors: {
+        name?: string;
+        ingredients?: string;
+        instructions?: string;
+        } = {};
+
+        if (!name.trim()) {
+        newErrors.name = "Please enter a recipe name.";
+        }
+
+        if (validIngredients.length === 0) {
+        newErrors.ingredients = "Please add at least one ingredient.";
+        }
+
+        if (validInstructions.length === 0) {
+        newErrors.instructions = "Please add at least one instruction.";
+        }
+
+        setErrors(newErrors);
+
+        if (Object.keys(newErrors).length > 0) {
+        return;
+        }
+        
+        const newRecipe: Recipe = {
+            id: crypto.randomUUID(),
+            name,
+            description,
+            prepTime,
+            cookTime,
+            servings,
+            category,
+            ingredients: validIngredients,
+            instructions: validInstructions,
+        };
+
+        onSubmit(newRecipe);
+    }
+    
+
 return (
   <section className="mx-auto max-w-5xl px-5 py-10 sm:px-8 lg:px-10">
 
@@ -112,13 +163,34 @@ return (
               Recipe name
             </label>
             <input
-              id="recipe-name"
-              type="text"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="e.g. Creamy Chicken & Rice"
-              className="w-full rounded-xl border border-[#183C2B]/15 bg-white px-4 py-3 text-sm text-[#183C2B] outline-none transition focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
+                id="recipe-name"
+                type="text"
+                value={name}
+                onChange={(event) => {
+                    const nextName = event.target.value;
+                    setName(nextName);
+
+                    if (nextName.trim()) {
+                        setErrors((previousErrors) => ({
+                        ...previousErrors,
+                        name: undefined,
+                        }));
+                    }
+                }}
+                placeholder="e.g. Creamy Chicken & Rice"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? "recipe-name-error" : undefined}
+                className={`w-full rounded-xl border ${
+                errors.name
+                    ? "border-red-500"
+                    : "border-[#183C2B]/15"
+                } bg-white px-4 py-3 text-sm text-[#183C2B] outline-none transition focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10`}
             />
+             {errors.name && (
+                <p role="alert" className="mb-3 text-sm text-red-600">
+                    {errors.name}
+                </p>
+            )}
           </div>
 
           <div className="space-y-2">
@@ -306,13 +378,15 @@ return (
                             className="w-full rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
                             value={ingredient.category}
                             onChange={(event) => {
+                                const nextCategory = event.target.value as IngredientCategory;
+
                                 setIngredients((previousIngredients) =>
-                                    previousIngredients.map((item) => 
-                                        item.id === ingredient.id ?
-                                            { ...item, category: event.target.value as IngredientCategory }
+                                    previousIngredients.map((item) =>
+                                    item.id === ingredient.id
+                                        ? { ...item, category: nextCategory }
                                         : item
                                     )
-                                )
+                                );
                             }}
                         >
                             {ingredientCategories.map((category) => (
@@ -334,8 +408,15 @@ return (
                         <FiTrash2 size={18} />
                     </button>
                 </div>
+            
             </div>
             ))}
+            {errors.ingredients && (
+                <p role="alert" className="text-sm text-red-600">
+                {errors.ingredients}
+                </p>
+            )}
+
           <button
             type="button"
             onClick={addIngredient}
@@ -384,6 +465,11 @@ return (
                             className="w-full h-20 rounded-lg border border-[#183C2B]/15 bg-[#F8F5EF] px-3 py-2.5 text-sm text-[#183C2B] outline-none focus:border-[#183C2B] focus:ring-2 focus:ring-[#183C2B]/10"
                             />
                     </div>
+                    {errors.instructions && (
+                        <p role="alert" className="mb-3 text-sm text-red-600">
+                            {errors.instructions}
+                        </p>
+                    )}
                 </div>
                 <div>
                     <button
@@ -419,6 +505,7 @@ return (
 
       <button
         type="button"
+        onClick={handleSubmit}
         className="rounded-full bg-[#183C2B] px-7 py-3 text-sm font-medium text-white transition hover:bg-[#24543D]"
       >
         Save Recipe
