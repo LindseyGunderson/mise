@@ -5,6 +5,7 @@ import {
   ingredientCategories,
 } from "./recipeCategories";
 import { FiTrash2 } from "react-icons/fi";
+import { FaArrowLeft } from "react-icons/fa";
 
 interface RecipeFormProps {
     recipe?: Recipe;
@@ -117,7 +118,7 @@ export function RecipeForm({
         }
         
         const newRecipe: Recipe = {
-            id: crypto.randomUUID(),
+            id: recipe?.id ?? crypto.randomUUID(),
             name,
             description,
             prepTime,
@@ -136,6 +137,13 @@ return (
   <section className="mx-auto max-w-5xl px-5 py-10 sm:px-8 lg:px-10">
 
     <header className="mb-10">
+         <button
+                  onClick={onCancel}
+                  className="cursor-pointer mb-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-[#C94E27] transition-colors hover:text-[#A83E20] sm:text-base"
+                >
+                  <FaArrowLeft aria-hidden="true" />
+                  Back to recipes
+                </button>
       <h1 className="text-4xl font-semibold tracking-tight text-[#183C2B] sm:text-5xl">
         {recipe ? "Edit Recipe" : "Add a Recipe"}
       </h1>

@@ -1,10 +1,12 @@
 import type { Recipe } from "../../types/recipe";
 import { FaArrowLeft, FaHeart, FaRegHeart } from "react-icons/fa";
+import { formatQuantity } from "../shopping-list/shoppingListUtils";
 
 export interface RecipeDetailsProps {
   recipe: Recipe;
   favorited: boolean;
   toggleFavorite: (recipeId: string) => void;
+  onEdit: () => void;
   goBack: () => void;
 }
 
@@ -12,6 +14,7 @@ export function RecipeDetails({
   recipe,
   favorited,
   toggleFavorite,
+  onEdit,
   goBack,
 }: RecipeDetailsProps) {
   const totalTime = recipe.prepTime + recipe.cookTime;
@@ -21,7 +24,7 @@ export function RecipeDetails({
       <header className="relative mb-8 rounded-2xl bg-[#F8F5EF] px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
         <button
           onClick={goBack}
-          className="mb-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-[#C94E27] transition-colors hover:text-[#A83E20] sm:text-base"
+          className="cursor-pointer mb-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-[#C94E27] transition-colors hover:text-[#A83E20] sm:text-base"
         >
           <FaArrowLeft aria-hidden="true" />
           Back to recipes
@@ -29,7 +32,6 @@ export function RecipeDetails({
 
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="relative order-1 mx-auto w-full max-w-[560px] lg:order-2 lg:mx-0">
-
             <div
               aria-hidden="true"
               className="absolute -left-3 -top-3 h-full w-full rotate-[-3deg] rounded-[2rem] border border-[#183C2B]/10 bg-[#DCE5D8] sm:-left-5 sm:-top-5"
@@ -49,10 +51,13 @@ export function RecipeDetails({
               aria-label={`${favorited ? "Remove" : "Add"} ${recipe.name} ${favorited ? "from" : "to"} favorites`}
               aria-pressed={favorited}
               onClick={() => toggleFavorite(recipe.id)}
-              className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full bg-[#F8F5EF] px-4 py-3 text-sm font-medium text-[#183C2B] shadow-md transition-colors hover:bg-[#DCE5D8]"
+              className="cursor-pointer absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full bg-[#F8F5EF] px-4 py-3 text-sm font-medium text-[#183C2B] shadow-md transition-colors hover:bg-[#DCE5D8]"
             >
               {favorited ? (
-                <FaHeart aria-hidden="true" className="text-xl text-[#C94E27]" />
+                <FaHeart
+                  aria-hidden="true"
+                  className="text-xl text-[#C94E27]"
+                />
               ) : (
                 <FaRegHeart
                   aria-hidden="true"
@@ -71,6 +76,13 @@ export function RecipeDetails({
             <p className="mx-auto max-w-lg text-base leading-relaxed text-[#373A35] sm:text-lg lg:mx-0">
               {recipe.description}
             </p>
+            <button
+              type="button"
+              onClick={onEdit}
+              className="mt-6 rounded-full bg-[#183C2B] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#24543D]"
+            >
+              Edit Recipe
+            </button>
           </div>
         </div>
       </header>
@@ -94,59 +106,67 @@ export function RecipeDetails({
         ))}
       </div>
 
-      <div className="mt-12 rounded-2xl bg-[#DCE5D8]/70 p-6 sm:p-8 lg:p-10">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
-          <section
-            aria-labelledby="ingredients-heading"
-            className="md:border-r md:border-[#183C2B]/15 md:pr-10"
-          >
-            <h2
-              id="ingredients-heading"
-              className="mb-6 font-display text-3xl text-[#183C2B] sm:text-4xl"
+      <div className="relative mt-14">
+        <div
+          aria-hidden="true"
+          className="absolute -left-3 -top-3 h-full w-full rotate-[-2deg] rounded-[2rem] border border-[#183C2B]/10 bg-[#DCE5D8] sm:-left-5 sm:-top-5"
+        />
+
+        <div className="relative z-10 rounded-[1.75rem] border-4 border-white bg-white p-6 shadow-md sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[0.85fr_1.15fr] md:gap-10">
+            <section
+              aria-labelledby="ingredients-heading"
+              className="md:border-r md:border-[#183C2B]/15 md:pr-10"
             >
-              Ingredients
-            </h2>
+              <h2
+                id="ingredients-heading"
+                className="mb-6 font-display text-3xl text-[#183C2B] sm:text-4xl"
+              >
+                Ingredients
+              </h2>
 
-            <ul className="space-y-0 text-[#183C2B]">
-              {recipe.ingredients.map((ingredient) => (
-                <li
-                  key={ingredient.id}
-                  className="flex items-center justify-between gap-4 border-b border-[#183C2B]/15 py-4 first:pt-0 last:border-0 last:pb-0"
-                >
-                  <span className="text-sm leading-relaxed sm:text-base">
-                    {ingredient.name}
-                  </span>
+              <ul className="space-y-0 text-[#183C2B]">
+                {recipe.ingredients.map((ingredient) => (
+                  <li
+                    key={ingredient.id}
+                    className="flex items-center justify-between gap-4 border-b border-[#183C2B]/15 py-4 first:pt-0 last:border-0 last:pb-0"
+                  >
+                    <span className="text-sm leading-relaxed sm:text-base">
+                      {ingredient.name}
+                    </span>
 
-                  <span className="shrink-0 text-sm font-medium">
-                    {ingredient.quantity} {ingredient.unit}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
+                    <span className="shrink-0 text-sm font-medium">
+                      {formatQuantity(ingredient.quantity)}
+                      {ingredient.unit ? ` ${ingredient.unit}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-          <section aria-labelledby="instructions-heading">
-            <h2
-              id="instructions-heading"
-              className="mb-6 font-display text-3xl text-[#183C2B] sm:text-4xl"
-            >
-              Instructions
-            </h2>
+            <section aria-labelledby="instructions-heading">
+              <h2
+                id="instructions-heading"
+                className="mb-6 font-display text-3xl text-[#183C2B] sm:text-4xl"
+              >
+                Instructions
+              </h2>
 
-            <ol className="space-y-5">
-              {recipe.instructions.map((instruction, index) => (
-                <li key={index} className="flex items-start gap-4">
-                  <span className="shrink-0 font-display text-xl text-[#183C2B]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+              <ol className="space-y-5">
+                {recipe.instructions.map((instruction, index) => (
+                  <li key={index} className="flex items-start gap-4">
+                    <span className="shrink-0 font-display text-xl text-[#183C2B]">
+                      {String(index + 1).padStart(2, "0")}<span className="text-[#C94E27]">.</span>
+                    </span>
 
-                  <p className="pt-0.5 text-sm leading-relaxed text-[#373A35] sm:text-base">
-                    {instruction}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
+                    <p className="pt-0.5 text-sm leading-relaxed text-[#373A35] sm:text-base">
+                      {instruction}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </div>
         </div>
       </div>
     </section>
