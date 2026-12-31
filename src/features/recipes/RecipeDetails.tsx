@@ -1,3 +1,4 @@
+
 import type { Recipe } from "../../types/recipe";
 import { FaArrowLeft, FaHeart, FaRegHeart } from "react-icons/fa";
 import { formatQuantity } from "../shopping-list/shoppingListUtils";
@@ -24,67 +25,138 @@ export function RecipeDetails({
       <header className="relative mb-8 rounded-2xl bg-[#F8F5EF] px-5 py-6 sm:px-8 sm:py-8 lg:px-10">
         <button
           onClick={goBack}
-          className="cursor-pointer mb-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-[#C94E27] transition-colors hover:text-[#A83E20] sm:text-base"
+          className="mb-8 inline-flex w-fit cursor-pointer items-center gap-2 text-sm font-medium text-[#C94E27] transition-colors hover:text-[#A83E20] sm:text-base"
         >
           <FaArrowLeft aria-hidden="true" />
           Back to recipes
         </button>
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="relative order-1 mx-auto w-full max-w-[560px] lg:order-2 lg:mx-0">
-            <div
-              aria-hidden="true"
-              className="absolute -left-3 -top-3 h-full w-full rotate-[-3deg] rounded-[2rem] border border-[#183C2B]/10 bg-[#DCE5D8] sm:-left-5 sm:-top-5"
-            />
+        {recipe.image ? (
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
 
-            {recipe.image ? (
+            <div className="relative order-1 mx-auto w-full max-w-[560px] lg:order-2 lg:mx-0">
+              <div
+                aria-hidden="true"
+                className="absolute -left-3 -top-3 h-full w-full rotate-[-3deg] rounded-[2rem] border border-[#183C2B]/10 bg-[#DCE5D8] sm:-left-5 sm:-top-5"
+              />
+
               <img
                 src={recipe.image}
                 alt={recipe.name}
                 className="relative z-10 aspect-square w-full rounded-[1.75rem] border-4 border-white object-cover shadow-md"
               />
-            ) : (
-              <div className="relative z-10 aspect-square w-full rounded-[1.75rem] border-4 border-white bg-[#DCE5D8]" />
-            )}
 
-            <button
-              aria-label={`${favorited ? "Remove" : "Add"} ${recipe.name} ${favorited ? "from" : "to"} favorites`}
-              aria-pressed={favorited}
-              onClick={() => toggleFavorite(recipe.id)}
-              className="cursor-pointer absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full bg-[#F8F5EF] px-4 py-3 text-sm font-medium text-[#183C2B] shadow-md transition-colors hover:bg-[#DCE5D8]"
-            >
-              {favorited ? (
-                <FaHeart
-                  aria-hidden="true"
-                  className="text-xl text-[#C94E27]"
-                />
-              ) : (
-                <FaRegHeart
-                  aria-hidden="true"
-                  className="text-xl text-[#C94E27]"
-                />
-              )}
-              {favorited ? "Saved" : "Save recipe"}
-            </button>
+              <button
+                aria-label={`${favorited ? "Remove" : "Add"} ${recipe.name} ${favorited ? "from" : "to"} favorites`}
+                aria-pressed={favorited}
+                onClick={() => toggleFavorite(recipe.id)}
+                className="absolute right-4 top-4 z-20 flex cursor-pointer items-center gap-2 rounded-full bg-[#F8F5EF] px-4 py-3 text-sm font-medium text-[#183C2B] shadow-md transition-colors hover:bg-[#DCE5D8]"
+              >
+                {favorited ? (
+                  <FaHeart aria-hidden="true" className="text-xl text-[#C94E27]" />
+                ) : (
+                  <FaRegHeart aria-hidden="true" className="text-xl text-[#C94E27]" />
+                )}
+                {favorited ? "Saved" : "Save recipe"}
+              </button>
+            </div>
+
+            <div className="order-2 mx-auto w-full max-w-xl text-center lg:order-1 lg:mx-0 lg:text-left">
+              <h1 className="mb-5 font-display text-5xl leading-[1.05] text-[#183C2B] sm:text-6xl lg:text-7xl">
+                {recipe.name}
+              </h1>
+
+              <p className="mx-auto max-w-lg text-base leading-relaxed text-[#373A35] sm:text-lg lg:mx-0">
+                {recipe.description}
+              </p>
+
+              <button
+                type="button"
+                onClick={onEdit}
+                className="mt-6 rounded-full bg-[#183C2B] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#24543D]"
+              >
+                Edit Recipe
+              </button>
+            </div>
           </div>
+        ) : (
+          /* Centred cookbook cover for recipes without images */
+          <div className="flex justify-center">
+            <div className="relative w-full max-w-[560px]">
+              <div
+                aria-hidden="true"
+                className="absolute -left-3 -top-3 h-full w-full rotate-[-3deg] rounded-[2rem] border border-[#183C2B]/10 bg-[#DCE5D8] sm:-left-5 sm:-top-5"
+              />
 
-          <div className="order-2 mx-auto w-full max-w-xl text-center lg:order-1 lg:mx-0 lg:text-left">
-            <h1 className="mb-5 font-display text-5xl leading-[1.05] text-[#183C2B] sm:text-6xl lg:text-7xl">
-              {recipe.name}
-            </h1>
+              <div className="relative z-10 flex gap-4 w-full flex-col items-center justify-between overflow-hidden rounded-[1.75rem] border-4 border-white bg-[#e6f0e1] p-8 text-center shadow-md sm:p-12">
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-16 -top-16 h-56 w-56 rounded-full border border-[#183C2B]/10"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full border border-[#183C2B]/10"
+                />
 
-            <p className="mx-auto max-w-lg text-base leading-relaxed text-[#373A35] sm:text-lg lg:mx-0">
-              {recipe.description}
-            </p>
+                <p className="relative text-xs font-semibold uppercase tracking-[0.25em] text-[#C94E27]">
+                  {recipe.category}
+                </p>
+
+                <div className="relative mx-auto max-w-md">
+                  <div className="mx-auto mb-4 h-px w-16 bg-[#183C2B]/30" />
+
+                  <h1 className="font-display text-4xl leading-tight text-[#183C2B] sm:text-5xl">
+                    {recipe.name}
+                  </h1>
+
+                  <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-[#183C2B]/70">
+                    {recipe.description}
+                  </p>
+                </div>
+
+                <div className="relative w-full">
+                  <div className="mx-auto mb-5 h-px w-16 bg-[#183C2B]/30" />
+
+                  <p className="font-serif text-xl tracking-wide text-[#183C2B]">
+                    From my cookbook
+                  </p>
+                </div>
+
+                <button
+                  aria-label={`${favorited ? "Remove" : "Add"} ${recipe.name} ${favorited ? "from" : "to"} favorites`}
+                  aria-pressed={favorited}
+                  onClick={() => toggleFavorite(recipe.id)}
+                  className="absolute right-4 top-4 z-20 flex cursor-pointer items-center gap-2 rounded-full bg-[#F8F5EF] px-4 py-3 text-sm font-medium text-[#183C2B] shadow-md transition-colors hover:bg-white"
+                >
+                  {favorited ? (
+                    <FaHeart aria-hidden="true" className="text-xl text-[#C94E27]" />
+                  ) : (
+                    <FaRegHeart aria-hidden="true" className="text-xl text-[#C94E27]" />
+                  )}
+                  {favorited ? "Saved" : "Save recipe"}
+                </button>
+              </div>
+            </div>
+
+            <div className="sr-only">
+              <button type="button" onClick={onEdit}>
+                Edit Recipe
+              </button>
+            </div>
+          </div>
+        )}
+        
+        {!recipe.image && (
+          <div className="mt-6 text-center">
             <button
               type="button"
               onClick={onEdit}
-              className="mt-6 rounded-full bg-[#183C2B] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#24543D]"
+              className="rounded-full bg-[#183C2B] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#24543D]"
             >
               Edit Recipe
             </button>
           </div>
-        </div>
+        )}
       </header>
 
       <div className="my-8 grid grid-cols-2 border-y border-[#183C2B]/20 py-5 sm:grid-cols-4">
@@ -156,7 +228,8 @@ export function RecipeDetails({
                 {recipe.instructions.map((instruction, index) => (
                   <li key={index} className="flex items-start gap-4">
                     <span className="shrink-0 font-display text-xl text-[#183C2B]">
-                      {String(index + 1).padStart(2, "0")}<span className="text-[#C94E27]">.</span>
+                      {String(index + 1).padStart(2, "0")}
+                      <span className="text-[#C94E27]">.</span>
                     </span>
 
                     <p className="pt-0.5 text-sm leading-relaxed text-[#373A35] sm:text-base">
