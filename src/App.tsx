@@ -1,12 +1,12 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import recipesData from "./data/recipes.json";
 import type { Recipe, RecipeCategory } from "./types/recipe";
 
 import { RecipeCard } from "./components/RecipeCard";
 import { RecipeDetails } from "./features/recipes/RecipeDetails";
 import { RecipeForm } from "./features/recipes/RecipeForm";
-import { matchesRecipe, matchCategory } from "./features/recipes/recipeUtils";
+import { matchesRecipe, matchCategory, isRecipe } from "./features/recipes/recipeUtils";
 import { recipeCategories } from "./features/recipes/recipeCategories";
 
 import { ShoppingListPage } from "./features/shopping-list/ShoppingListPage";
@@ -25,7 +25,31 @@ function App() {
 
   const [currentView, setCurrentView] = useState<AppView>("recipes");
 
-  const [recipes, setRecipes] = useState<Recipe[]>(initialRecipes);
+  const [recipes, setRecipes] = useState<Recipe[]>(() => {
+    try {
+      const savedRecipes = localStorage.getItem("mise-recipes");
+
+      if (savedRecipes) {
+        const parsedRecipes: unknown = JSON.parse(savedRecipes);
+
+        if (
+          Array.isArray(parsedRecipes) &&
+          parsedRecipes.every(isRecipe)
+        ) {
+          return parsedRecipes;
+        }
+      }
+
+      return initialRecipes;
+    } catch {
+      return initialRecipes;
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("mise-recipes", JSON.stringify(recipes));
+  }, [recipes]);
+  
 
   const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null);
   const [editingRecipeId, setEditingRecipeId] = useState<string | null>(null);
@@ -35,7 +59,23 @@ function App() {
     useState<RecipeCategory | "all">("all");
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
 
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
+  const [favoriteIds, setFavoriteIds] = useState<string[]>(() => {
+    const favoriteRecipes = localStorage.getItem("mise-favorites");
+
+    if(favoriteRecipes) {
+      try {
+        return JSON.parse(favoriteRecipes);
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("mise-favorites", JSON.stringify(favoriteIds));
+  }, [favoriteIds]);
+
 
   const selectedRecipe = recipes.find(
     (recipe) => recipe.id === selectedRecipeId
