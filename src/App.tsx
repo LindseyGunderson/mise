@@ -10,6 +10,7 @@ import { matchesRecipe, matchCategory, isRecipe } from "./features/recipes/recip
 import { recipeCategories } from "./features/recipes/recipeCategories";
 
 import { ShoppingListPage } from "./features/shopping-list/ShoppingListPage";
+import { MealPlanner } from "./features/meal-planner/MealPlanner"
 
 import headerImage from "../public/images/recipe-hero.jpg";
 
@@ -206,7 +207,7 @@ function App() {
         {currentView === "meal-planner" && (
           <section className="px-6 py-16">
             <h1 className="font-serif text-4xl font-bold text-[#183C2B]">
-              Meal Planner
+              <MealPlanner />
             </h1>
             
           </section>
